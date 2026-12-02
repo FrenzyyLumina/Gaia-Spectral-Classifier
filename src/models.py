@@ -42,6 +42,9 @@ X_val, X_test, y_val, y_test = train_test_split(
     X_temp, y_temp, test_size=0.50, random_state=42, stratify=y_temp
 )
 
+print("Split sizes:", len(X_train), len(X_val), len(X_test))
+print("Training classes:\n", y_train.value_counts())
+
 #Print the sizes of the splits and the class distributions
 print("Training size:", len(X_train))
 print("Validation size:", len(X_val))
