@@ -9,7 +9,7 @@ from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import GaussianNB
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.metrics import accuracy_score, confusion_matrix
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 from sklearn.preprocessing import LabelEncoder
 
 
@@ -64,6 +64,7 @@ summary = pd.DataFrame({
     'Test Count': y_test.value_counts(),
     'Test %': (y_test.value_counts(normalize=True) * 100).round(2)
 })
+
 print(summary)
 
 # EDA
@@ -106,7 +107,7 @@ GaussianNB_DataFrame = pd.DataFrame(results)
 top5_GaussianNB = GaussianNB_DataFrame.sort_values(by="val_accuracy", ascending=False).head(5)
 best_var_smoothing = top5_GaussianNB.iloc[0]["var_smoothing"]
 best_GaussianNB = GaussianNB(var_smoothing=best_var_smoothing).fit(X_train, y_train)
-print(top5_GaussianNB.round(4).tostring(index=False))
+print(top5_GaussianNB.round(4).to_string(index=False))
 print("Best var_smoothing:", best_var_smoothing)
 
 plt.figure(figsize=(6, 3))
