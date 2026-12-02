@@ -65,3 +65,10 @@ summary = pd.DataFrame({
     'Test %': (y_test.value_counts(normalize=True) * 100).round(2)
 })
 print(summary)
+
+# EDA
+subset[target].value_counts().plot(kind="bar", figsize=(6, 3), title="Spectral Class Counts")
+plt.xlabel("Spectral Class")
+plt.ylabel("Count")
+plt.tight_layout()
+plt.show()
