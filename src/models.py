@@ -9,7 +9,7 @@ from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import GaussianNB
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.metrics import accuracy_score, confusion_matrix
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 from sklearn.preprocessing import LabelEncoder
 
 
@@ -64,6 +64,7 @@ summary = pd.DataFrame({
     'Test Count': y_test.value_counts(),
     'Test %': (y_test.value_counts(normalize=True) * 100).round(2)
 })
+
 print(summary)
 
 # EDA
@@ -73,6 +74,8 @@ plt.ylabel("Count")
 plt.tight_layout()
 plt.show()
 
+
+# Decision Tree Classifier
 tree = DecisionTreeClassifier()
 tree.fit(X_train, y_train)
 tree_predict = tree.predict(X_test)
@@ -87,4 +90,31 @@ plt.title("Decision Tree Confusion Matrix")
 plt.colorbar()
 plt.xlabel("Predicted")
 plt.ylabel("True")
+plt.show()
+
+# GaussianNB
+grid = [1e-12, 1e-11, 1e-10, 1e-9, 1e-8, 1e-7, 1e-5, 1e-3]
+results = []
+for var_smoothing in grid:
+    classifier = GaussianNB(var_smoothing=var_smoothing).fit(X_train, y_train)
+    results.append({
+        "var_smoothing": var_smoothing,
+        "train_accuracy": classifier.score(X_train, y_train),
+        "val_accuracy": classifier.score(X_val, y_val),
+    })
+
+GaussianNB_DataFrame = pd.DataFrame(results)
+top5_GaussianNB = GaussianNB_DataFrame.sort_values(by="val_accuracy", ascending=False).head(5)
+best_var_smoothing = top5_GaussianNB.iloc[0]["var_smoothing"]
+best_GaussianNB = GaussianNB(var_smoothing=best_var_smoothing).fit(X_train, y_train)
+print(top5_GaussianNB.round(4).to_string(index=False))
+print("Best var_smoothing:", best_var_smoothing)
+
+plt.figure(figsize=(6, 3))
+plt.semilogx(GaussianNB_DataFrame["var_smoothing"], GaussianNB_DataFrame["train_accuracy"], marker="o", label="Train")
+plt.semilogx(GaussianNB_DataFrame["var_smoothing"], GaussianNB_DataFrame["val_accuracy"], marker="s", label="Validation")
+plt.title("GaussianNB Accuracy vs Validation Accuracy")
+plt.xlabel("Variance Smoothing")
+plt.ylabel("Accuracy")
+plt.legend()
 plt.show()
