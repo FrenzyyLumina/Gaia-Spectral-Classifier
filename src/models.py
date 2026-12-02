@@ -9,7 +9,7 @@ from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import GaussianNB
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import accuracy_score, confusion_matrix
 from sklearn.preprocessing import LabelEncoder
 
 
@@ -73,5 +73,20 @@ plt.ylabel("Count")
 plt.tight_layout()
 plt.show()
 
-# GaussianNB
+tree = DecisionTreeClassifier()
+tree.fit(X_train, y_train)
+tree_predict = tree.predict(X_test)
+tree_accuracy = accuracy_score(y_test, tree_predict)
+tree_cm = confusion_matrix(y_test, tree_predict)
 
+print("Decision Tree Accuracy:", tree_accuracy)
+
+plt.figure(figsize=(8, 6))
+plt.imshow(tree_cm, interpolation='nearest', cmap=plt.cm.Blues)
+plt.title("Decision Tree Confusion Matrix")
+plt.colorbar()
+plt.xlabel("Predicted")
+plt.ylabel("True")
+plt.show()
+
+# GaussianNB
