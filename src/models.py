@@ -27,8 +27,9 @@ features = [col for col in data_GaDR3.columns if col not in excluded and col != 
 subset = data_GaDR3[features + [target]].dropna()
 
 print("Raw rows:", len(data_GaDR3))
-print("Missing per feature:\n", data_GaDR3[features + [target]].isnull().sum())
 print("Rows after dropna:", len(subset))
+print("Class counts:\n", subset[target].value_counts())
+print(subset[features].describe().T[["min", "50%", "max", "mean", "std"]].round(3))
 
 
 X = subset[features]
