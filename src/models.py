@@ -19,8 +19,8 @@ data_GaDR3 = pd.read_csv('data/dataGaia.csv')
 target = "SpType-ELS"
 
 excluded = {
-    "Source", "Teff", "Dist", "Rad", "Lum-Flame",
-    "Mass-Flame", "Age-Flame", "z-Flame",
+    "Unnamed: 0", "Source", "Teff", "Dist", "Rad", "Lum-Flame",
+    "Mass-Flame", "Age-Flame", "z-Flame", "pscol", "GRVSmag", "e_GRVSmag"
 }
 
 features = [col for col in data_GaDR3.columns if col not in excluded and col != target]
