@@ -76,7 +76,7 @@ plt.show()
 
 
 # Decision Tree Classifier
-tree = DecisionTreeClassifier()
+tree = DecisionTreeClassifier(random_state=42)
 tree.fit(X_train, y_train)
 tree_predict = tree.predict(X_test)
 tree_accuracy = accuracy_score(y_test, tree_predict)
