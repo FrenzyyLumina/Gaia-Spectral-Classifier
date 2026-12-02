@@ -40,3 +40,28 @@ y_test = GaussianNB().predict(test_data.drop(columns=[target]))
 train_data = data_GaDR3.drop(test_data.index)
 GaussianNB().score(train_data.drop(columns=[target]), train_data[target])
 
+
+
+X = data_GaDR3.drop(columns=['SpType-ELS', 'Source'])
+y = data_GaDR3['SpType-ELS']
+
+X_train, X_temp, y_train, y_temp = train_test_split(
+    X, y, test_size=0.30, random_state=42, stratify=y
+)
+
+X_val, X_test, y_val, y_test = train_test_split(
+    X_temp, y_temp, test_size=0.50, random_state=42, stratify=y_temp
+)
+
+#Print the sizes of the splits and the class distributions
+print("Training size:", len(X_train))
+print("Validation size:", len(X_val))
+print("Test size:", len(X_test))
+
+print("Training classes:\n", y_train.value_counts())
+print("Validation classes:\n", y_val.value_counts())
+print("Test classes:\n", y_test.value_counts())
+
+#---
+
+# 
