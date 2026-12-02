@@ -72,3 +72,6 @@ plt.xlabel("Spectral Class")
 plt.ylabel("Count")
 plt.tight_layout()
 plt.show()
+
+# GaussianNB
+
