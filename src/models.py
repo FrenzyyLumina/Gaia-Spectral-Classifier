@@ -62,3 +62,13 @@ print("Training classes:\n", y_train.value_counts())
 print("Validation classes:\n", y_val.value_counts())
 print("Test classes:\n", y_test.value_counts())
 
+#Prints a summary of the class distributions in the training, validation, and test sets
+summary = pd.DataFrame({
+    'Train Count': y_train.value_counts(),
+    'Train %': (y_train.value_counts(normalize=True) * 100).round(2),
+    'Val Count': y_val.value_counts(),
+    'Val %': (y_val.value_counts(normalize=True) * 100).round(2),
+    'Test Count': y_test.value_counts(),
+    'Test %': (y_test.value_counts(normalize=True) * 100).round(2)
+})
+print(summary)
